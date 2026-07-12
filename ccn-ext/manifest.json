@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Claude Navigate",
+  "version": "0.6.4",
+  "description": "claude.aiの長い会話にナビパネルを追加: 質問一覧(ジャンプ可)・対応プロンプト窓・浮動パネル。読み取り専用・サーバー不要。",
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": ["navigate.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": { "service_worker": "sw.js" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "permissions": ["storage"]
+}
